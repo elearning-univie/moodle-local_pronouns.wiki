@@ -8,14 +8,14 @@ Install the plugin from Github (https://github.com/elearning-univie/moodle-local
 > **Note:** For the specific installation, always note the instructions in the README file of the repository, as well as the Moodle installation instructions applicable to your Moodle version.
 
 ## 2 Notes on technical implementation
-* Users can select an entered value in their personal profile via a manual profile field ("pronouns") using a dropdown menu.
+* Users can select an entered value in their personal profile via a manual profile field ("Pronouns") using a dropdown menu.
 * Upon subsequent saving, the value is saved in the "Pseudonym" ("alternatename") field of the "user" table.
 * If the display of user names is supplemented by "alternatename" accordingly, this value can also be displayed, for example, in the course in the participant table, the course grades, or the profile.
 * If a value is subsequently changed, the value in "alternatename" is also updated upon saving. 
 * If it is removed (by selecting "-"), it is completely removed from the "alternatename" field upon saving.
 
 ## 3 Configuration / Necessary local adjustments
-The following steps must be carried out as a result of the initial installation.
+The following steps must be carried out as a result of the initial installation:
 
 ### 3.1 "Pseudonym" field
 The pronoun value is saved in the "Pseudonym" ("alternatename") field. If the field is currently enabled for users, the data stored there must be transferred to a manual profile field of the same name if necessary. In any case, the original field must finally be emptied.
@@ -29,19 +29,19 @@ The pronoun value is saved in the "Pseudonym" ("alternatename") field. If the fi
 4. Prepare the saved data as described under "Upload users" (.../admin/tool/uploaduser/index.php) and then upload it there.
 
 ### 3.2 Profile fields
-By default, both a "Pronouns" category and a "Pronomen (Pronouns)" profile field are created during installation under profile fields (.../user/profile/index.php). If necessary, both the position and the names of the category and profile field can be adjusted.
+By default, both a "Pronomen | Pronouns" category and a "Pronomen | Pronouns" profile field are created during installation under profile fields (.../user/profile/index.php). If necessary, both the position and the names of the category and profile field can be adjusted.
 
 The field names are also compatible with the Multi-Language-Filter (v2) (e.g. `{mlang de}Pronomen{mlang}{mlang en}Pronouns{mlang}` → would display "Pronomen" in DE and "Pronouns" in EN).
 
 By default, the following values are defined:
-* - (corresponds to "empty/reset")
+* \- (corresponds to "empty/reset")
 * sie/ihr | she/her
 * er/ihm | he/him
 * dey/dem | they/them
 
 The list can be adjusted at any time and expanded with further pronouns if necessary.
 
-> **Attention:** Although the values here can also be changed via Multi-Language-Filter (v2), they are currently not displayed correctly in all Moodle displays!
+> **Attention:** Although the values here can also be changed via [Multi-Language-Filter (v2)](https://marketplace.moodle.com/plugins/filter_multilang2), they are currently not displayed correctly in all Moodle sites!
 
 ### 3.3 Language adjustments
 In order for the fields displayed to users to be named correctly, the language strings of Moodle core and currently active authentication method(s) should be adjusted. These are listed below, where for example the authentication method "mnet" is listed here, in which the "Pseudonym" field is also referenced in individual places. (Similar could also be the case with other authentication methods.)
@@ -77,3 +77,13 @@ hide used profile field (Alt. Name) */
 #fitem_id_alternatename {
 display: none !important;
 }
+
+**Important:** This rule is for display purposes only. Locking the field via the authentication method is required independently of this (see previous point).
+
+### Display on Moodle pages
+To ensure the chosen pronoun appears in various Moodle views—such as the user profile, the course participants table, or the course grades—it must be defined in the final step.
+
+To do this, open the User policies in the Site administration (.../admin/settings.php?section=userpolicies) and add the "alternatename" field to the end of your chosen display name format:
+
+* `fullnamedisplay` => e.g., lastname firstname alternatename
+* `alternativefullnameformat` => e.g., lastname firstname alternatename
