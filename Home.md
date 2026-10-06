@@ -1,7 +1,7 @@
 # Pronouns (local_pronouns)
 
 The local_pronouns plugin allows users to select their preferred pronouns in their Moodle profile to reflect the diversity of gender identities. This can support an inclusive teaching and learning space.
-> In the present solution, a field of the "user" table is used for storage in order to be able to use and display this information in various places in Moodle (including the participant list, grades, etc.). Currently, only the use of the "Pseudonym" ("alternatename") field is possible, but it is repurposed for this. Currently, no configuration of another storage field is possible due to local conditions.
+> **Note:** In the present solution, a field of the "user" table is used for storage in order to be able to use and display this information in various places in Moodle (including the participant list, grades, etc.). Currently, only the use of the "Alternate name" ("alternatename") field is possible, but it is repurposed for this. Currently, no configuration of another storage field is possible due to local conditions.
 
 ## 1 Installation
 Install the plugin from Github (https://github.com/elearning-univie/moodle-local_pronouns) locally on the Moodle instance.
@@ -9,16 +9,16 @@ Install the plugin from Github (https://github.com/elearning-univie/moodle-local
 
 ## 2 Notes on technical implementation
 * Users can select an entered value in their personal profile via a manual profile field ("Pronouns") using a dropdown menu.
-* Upon subsequent saving, the value is saved in the "Pseudonym" ("alternatename") field of the "user" table.
+* Upon subsequent saving, the value is saved in the "Alternate name" ("alternatename") field of the "user" table.
 * If the display of user names is supplemented by "alternatename" accordingly, this value can also be displayed, for example, in the course in the participant table, the course grades, or the profile.
 * If a value is subsequently changed, the value in "alternatename" is also updated upon saving. 
 * If it is removed (by selecting "-"), it is completely removed from the "alternatename" field upon saving.
 
-## 3 Configuration / Necessary local adjustments
+## 3 Configuration & further local adjustments
 The following steps must be carried out as a result of the initial installation:
 
-### 3.1 "Pseudonym" field
-The pronoun value is saved in the "Pseudonym" ("alternatename") field. If the field is currently enabled for users, the data stored there must be transferred to a manual profile field of the same name if necessary. In any case, the original field must finally be emptied.
+### 3.1 "Alternate name" field
+The pronoun value is saved in the "Alternate name" ("alternatename") field. If the field is currently enabled for users, the data stored there must be transferred to a manual profile field of the same name if necessary. In any case, the original field must finally be emptied.
 
 > **Attention:** The mentioned procedure assumes that the database queries and changes are carried out by expert staff in order to prevent an unintentional manipulation or deletion of data!
 
@@ -43,10 +43,10 @@ The list can be adjusted at any time and expanded with further pronouns if neces
 
 > **Attention:** Although the values here can also be changed via [Multi-Language-Filter (v2)](https://marketplace.moodle.com/plugins/filter_multilang2), they are currently not displayed correctly in all Moodle sites!
 
-### 3.3 Language adjustments
-In order for the fields displayed to users to be named correctly, the language strings of Moodle core and currently active authentication method(s) should be adjusted. These are listed below, where for example the authentication method "mnet" is listed here, in which the "Pseudonym" field is also referenced in individual places. (Similar could also be the case with other authentication methods.)
+### 3.3 Language customisation
+In order for the fields displayed to users to be named correctly, the language strings of Moodle core and currently active authentication method(s) should be adjusted. These are listed below, including some examples of the authentication method "mnet", where the "Alternate name" field is mentioned. (The same could also be true for other authentication methods.)
 
-| Language(s) | Component/Location | String ID | Default | New |
+| Language | Component/Location | String ID | Default | New |
 | :--- | :--- | :--- | :--- | :--- |
 | EN | core | alternatename | Alternate name | Pronouns |
 | DE | core | alternatename | Pseudonym | Pronomen |
@@ -54,9 +54,9 @@ In order for the fields displayed to users to be named correctly, the language s
 | DE | auth_mnet / core_user | privacy:metadata:mnet_external:alternatename / privacy:metadata:alternatename | Pseudonym der Person | Pronomen der Person |
 
 ### 3.4 Authentication method(s)
-Because the value is saved in the "alternatename" field and displayed via it as described above, but is selected via the manual profile field "pronouns", users would find fields of the same name in two places. If the "alternatename" field was not previously locked, it must now be locked, otherwise there would be a possibility for users to independently enter a non-predefined value, which is then displayed as "Pronouns".
+Due to the fact that the value is selected via the manual profile field "pronouns" but is saved and displayed using the "alternatename" field, the users would find fields of the same name in two places. If the "alternatename" field was not previously locked, it must now be locked, otherwise it would be possible for users to independently enter a non-predefined value, which would be displayed as a pronoun.
 
-To do this, it is best to search for "field_lock_alternatename" in the search field in the site administration and open the settings of the found authentication methods. 
+To do this, it is best to search for "field_lock_alternatename" in the search field in the site administration and open the settings of the found authentication methods.
 
 The following value must be changed in any case to prevent unwanted editing by users:
 * `field_lock_alternatename` => Locked
@@ -81,10 +81,13 @@ display: none !important;
 
 **Important:** This rule is for display purposes only. Locking the field via the authentication method is required independently of this (see previous point).
 
-### Display on Moodle pages
+### Visibilion Moodle pages
 To ensure the chosen pronoun appears in various Moodle views—such as the user profile, the course participants table, or the course grades—it must be defined in the final step.
 
 To do this, open the User policies in the Site administration (.../admin/settings.php?section=userpolicies) and add the "alternatename" field to the end of your chosen display name format:
 
 * `fullnamedisplay` => e.g., lastname firstname alternatename
 * `alternativefullnameformat` => e.g., lastname firstname alternatename
+
+## 4 Instructions
+The University of Vienna offers the following instructions to users of Moodle: https://wiki.univie.ac.at/x/PQz6Iw
