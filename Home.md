@@ -1,6 +1,6 @@
 # Pronouns (local_pronouns)
 
-The local_pronouns plugin allows users to select their preferred pronouns in their Moodle profile to reflect the diversity of gender identities[cite: 3]. This can support an inclusive teaching and learning space.
+The local_pronouns plugin allows users to select their preferred pronouns in their Moodle profile to reflect the diversity of gender identities. This can support an inclusive teaching and learning space.
 * In the present solution, a field of the "user" table is used for storage in order to be able to use and display this information in various places in Moodle (including the participant list, grades, etc.).
 * Currently, only the use of the "Pseudonym" ("alternatename") field is possible, but it is repurposed for this.
 * Currently, no configuration of another storage field is possible due to local conditions.
@@ -25,7 +25,7 @@ The pronoun value is saved in the "Pseudonym" ("alternatename") field. If the fi
 > **Attention:** The mentioned procedure assumes that the database queries and changes are carried out by expert staff in order to prevent an unintentional manipulation or deletion of data!
 
 **Possible procedure:**
-1. Search for all users with an entry in the "alternatename" field via database query and export as csv[cite: 6].
+1. Search for all users with an entry in the "alternatename" field via database query and export as csv.
 2. Empty the field via database query.
 3. Create a manual profile field (.../user/profile/index.php).
 4. Prepare the saved data as described under "Upload users" (.../admin/tool/uploaduser/index.php) and then upload it there.
