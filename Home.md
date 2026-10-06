@@ -31,7 +31,7 @@ The pronoun value is saved in the "Pseudonym" ("alternatename") field. If the fi
 ### 3.2 Profile fields
 By default, both a "Pronomen | Pronouns" category and a "Pronomen | Pronouns" profile field are created during installation under profile fields (.../user/profile/index.php). If necessary, both the position and the names of the category and profile field can be adjusted.
 
-The field names are also compatible with the Multi-Language-Filter (v2) (e.g. `{mlang de}Pronomen{mlang}{mlang en}Pronouns{mlang}` → would display "Pronomen" in DE and "Pronouns" in EN).
+The field names are also compatible with the [Multi-Language-Filter (v2)](https://marketplace.moodle.com/plugins/filter_multilang2) (e.g. `{mlang de}Pronomen{mlang}{mlang en}Pronouns{mlang}` → would display "Pronomen" in DE and "Pronouns" in EN).
 
 By default, the following values are defined:
 * \- (corresponds to "empty/reset")
