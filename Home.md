@@ -1,9 +1,7 @@
 # Pronouns (local_pronouns)
 
 The local_pronouns plugin allows users to select their preferred pronouns in their Moodle profile to reflect the diversity of gender identities. This can support an inclusive teaching and learning space.
-* In the present solution, a field of the "user" table is used for storage in order to be able to use and display this information in various places in Moodle (including the participant list, grades, etc.).
-* Currently, only the use of the "Pseudonym" ("alternatename") field is possible, but it is repurposed for this.
-* Currently, no configuration of another storage field is possible due to local conditions.
+> In the present solution, a field of the "user" table is used for storage in order to be able to use and display this information in various places in Moodle (including the participant list, grades, etc.). Currently, only the use of the "Pseudonym" ("alternatename") field is possible, but it is repurposed for this. Currently, no configuration of another storage field is possible due to local conditions.
 
 ## 1 Installation
 Install the plugin from Github (https://github.com/elearning-univie/moodle-local_pronouns) locally on the Moodle instance.
