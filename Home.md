@@ -77,6 +77,7 @@ hide used profile field (Alt. Name) */
 #fitem_id_alternatename {
 display: none !important;
 }
+```
 
 **Important:** This rule is for display purposes only. Locking the field via the authentication method is required independently of this (see previous point).
 
