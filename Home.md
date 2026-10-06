@@ -1,45 +1,28 @@
 # Pronouns (local_pronouns)
-ZID IT Services for Education[cite: 1]
-Exported on October 06, 2026[cite: 1]
-wiki.univie.ac.at[cite: 1]
 
-## Table of Contents
-* 1 Installation[cite: 2]
-* 2 Notes on technical implementation[cite: 2]
-* 3 Configuration / Necessary local adjustments[cite: 2]
-  * 3.1 "Pseudonym" field[cite: 2]
-  * 3.2 Profile fields[cite: 2]
-  * 3.3 Language adjustments[cite: 2]
-  * 3.4 Authentication method(s)[cite: 2]
-  * 3.5 Theme/SCSS[cite: 2]
-  * 3.6 Display on Moodle pages[cite: 2]
-* 4 Instructions[cite: 2]
-
----
-
-The local_pronouns plugin allows users to select their preferred pronouns in their Moodle profile to reflect the diversity of gender identities[cite: 3]. This can support an inclusive teaching and learning space[cite: 3].
-* In the present solution, a field of the "user" table is used for storage in order to be able to use and display this information in various places in Moodle (including the participant list, grades, etc.)[cite: 3].
-* Currently, only the use of the "Pseudonym" ("alternatename") field is possible, but it is repurposed for this[cite: 3].
-* Currently, no configuration of another storage field is possible due to local conditions[cite: 3].
+The local_pronouns plugin allows users to select their preferred pronouns in their Moodle profile to reflect the diversity of gender identities[cite: 3]. This can support an inclusive teaching and learning space.
+* In the present solution, a field of the "user" table is used for storage in order to be able to use and display this information in various places in Moodle (including the participant list, grades, etc.).
+* Currently, only the use of the "Pseudonym" ("alternatename") field is possible, but it is repurposed for this.
+* Currently, no configuration of another storage field is possible due to local conditions.
 
 ## 1 Installation
-Install the plugin from Github (https://github.com/elearning-univie/moodle-local_pronouns) locally on the Moodle instance[cite: 4].
-> **Note:** For the specific installation, always note the instructions in the README file of the repository, as well as the Moodle installation instructions applicable to your Moodle version[cite: 4].
+Install the plugin from Github (https://github.com/elearning-univie/moodle-local_pronouns) locally on the Moodle instance.
+> **Note:** For the specific installation, always note the instructions in the README file of the repository, as well as the Moodle installation instructions applicable to your Moodle version.
 
 ## 2 Notes on technical implementation
-* Users can select an entered value in their personal profile via a manual profile field ("pronouns") using a dropdown menu[cite: 5].
-* Upon subsequent saving, the value is saved in the "Pseudonym" ("alternatename") field of the "user" table[cite: 5].
-* If the display of user names is supplemented by "alternatename" accordingly, this value can also be displayed, for example, in the course in the participant table, the course grades, or the profile[cite: 5].
-* If a value is subsequently changed, the value in "alternatename" is also updated upon saving[cite: 5]. 
-* If it is removed (by selecting "-"), it is completely removed from the "alternatename" field upon saving[cite: 5].
+* Users can select an entered value in their personal profile via a manual profile field ("pronouns") using a dropdown menu.
+* Upon subsequent saving, the value is saved in the "Pseudonym" ("alternatename") field of the "user" table.
+* If the display of user names is supplemented by "alternatename" accordingly, this value can also be displayed, for example, in the course in the participant table, the course grades, or the profile.
+* If a value is subsequently changed, the value in "alternatename" is also updated upon saving. 
+* If it is removed (by selecting "-"), it is completely removed from the "alternatename" field upon saving.
 
 ## 3 Configuration / Necessary local adjustments
-The following steps must be carried out as a result of the initial installation[cite: 6].
+The following steps must be carried out as a result of the initial installation.
 
 ### 3.1 "Pseudonym" field
-The pronoun value is saved in the "Pseudonym" ("alternatename") field[cite: 6]. If the field is currently enabled for users, the data stored there must be transferred to a manual profile field of the same name if necessary[cite: 6]. In any case, the original field must finally be emptied[cite: 6].
+The pronoun value is saved in the "Pseudonym" ("alternatename") field. If the field is currently enabled for users, the data stored there must be transferred to a manual profile field of the same name if necessary. In any case, the original field must finally be emptied.
 
-> **Attention:** The mentioned procedure assumes that the database queries and changes are carried out by expert staff in order to prevent an unintentional manipulation or deletion of data![cite: 6]
+> **Attention:** The mentioned procedure assumes that the database queries and changes are carried out by expert staff in order to prevent an unintentional manipulation or deletion of data!
 
 **Possible procedure:**
 1. Search for all users with an entry in the "alternatename" field via database query and export as csv[cite: 6].
