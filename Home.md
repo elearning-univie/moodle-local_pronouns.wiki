@@ -81,7 +81,7 @@ display: none !important;
 
 **Important:** This rule is for display purposes only. Locking the field via the authentication method is required independently of this (see previous point).
 
-### Visibilion Moodle pages
+### Display on Moodle pages
 To ensure the chosen pronoun appears in various Moodle views—such as the user profile, the course participants table, or the course grades—it must be defined in the final step.
 
 To do this, open the User policies in the Site administration (.../admin/settings.php?section=userpolicies) and add the "alternatename" field to the end of your chosen display name format:
